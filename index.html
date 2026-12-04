@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA DRIVE CARE — Location de Voitures | Maroc · Économique & Luxe</title>
+  <meta name="description" content="Vivez Votre Liberté · Économique & Luxe. Des citadines économiques aux grands SUV comme le VW Touareg et Hyundai Tucson. Réservation rapide et flexible." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090C14;
+      --bg-elev: #101522;
+      --bg-card: #161C2E;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #F59E0B;
+      --accent2: #0EA5E9;
+      --accent-ink: #090C14;
+      --glow: rgba(245, 158, 11, 0.24);
+      --border: rgba(245, 158, 11, 0.24);
+      --hero-aura: radial-gradient(60% 60% at 75% 30%, rgba(245,158,11,0.18), transparent 68%), radial-gradient(45% 45% at 15% 85%, rgba(14,165,233,0.16), transparent 65%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Syne', 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] .font-display {
+      font-family: 'Cairo', sans-serif; letter-spacing: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(9, 10, 14, 0.78);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px; }
+    .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-title { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.04em; white-space: nowrap; }
+    .brand-sub { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
+    .nav-links { display: none; align-items: center; gap: 26px; }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 600; color: var(--muted);
+      white-space: nowrap; transition: color 0.2s ease; position: relative;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: -5px; width: 0; height: 2px;
+      background: var(--accent); transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .lang-switch {
+      display: flex; align-items: center; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 3px;
+    }
+    .lang-btn {
+      background: transparent; border: none; padding: 5px 9px; border-radius: 7px;
+      font-size: 0.75rem; font-weight: 700; cursor: pointer; color: var(--muted);
+      white-space: nowrap; transition: all 0.2s ease;
+    }
+    .lang-btn.active { background: var(--accent); color: var(--accent-ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: var(--accent-ink); box-shadow: 0 10px 28px -8px var(--glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -6px var(--glow); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); color: var(--ink);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.11); border-color: var(--accent); transform: translateY(-2px); }
+    .nav-cta { display: none; }
+    .mobile-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none; flex-direction: column; gap: 8px; padding: 14px 20px 20px;
+      border-top: 1px solid rgba(255,255,255,0.08); background: var(--bg-elev);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { padding: 10px 12px; border-radius: 10px; font-weight: 600; background: rgba(255,255,255,0.03); }
+
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .nav-cta { display: inline-flex; }
+      .mobile-toggle { display: none; }
+    }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 46px 0 64px; background-image: var(--hero-aura); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+    @media (min-width: 960px) {
+      .hero { padding: 62px 0 78px; }
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 44px; }
+    }
+    .city-tag {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 10px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--accent); font-size: 0.82rem; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero-title { font-size: clamp(2.1rem, 4.3vw, 3.5rem); line-height: 1.08; font-weight: 800; margin-bottom: 16px; }
+    .hero-desc { color: var(--muted); font-size: 1.04rem; max-width: 560px; margin-bottom: 26px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-perks {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px;
+    }
+    .perk-item { display: flex; flex-direction: column; gap: 2px; }
+    .perk-val { font-weight: 800; font-size: 1rem; color: var(--ink); }
+    .perk-lbl { font-size: 0.78rem; color: var(--muted); }
+
+    /* Showcase Stage */
+    .stage-wrap {
+      position: relative; border-radius: 24px;
+      background: linear-gradient(155deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      border: 1px solid var(--border); padding: 18px;
+      box-shadow: 0 32px 70px -24px rgba(0,0,0,0.8), 0 0 60px -22px var(--glow);
+    }
+    .stage-visual {
+      position: relative; background: #FFFFFF; border-radius: 18px; padding: 20px 16px 14px;
+      overflow: hidden; min-height: 245px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .stage-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 2; }
+    .stage-badge {
+      background: #111318; color: var(--accent); font-size: 0.74rem; font-weight: 800;
+      padding: 5px 10px; border-radius: 8px; white-space: nowrap;
+    }
+    .stage-price {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: var(--accent-ink); font-weight: 800; font-size: 0.88rem;
+      padding: 5px 12px; border-radius: 8px; white-space: nowrap;
+    }
+    .stage-img-box {
+      display: flex; align-items: center; justify-content: center; height: 185px; margin: 4px 0;
+      animation: floatCar 4.4s ease-in-out infinite;
+    }
+    .stage-img-box img {
+      max-width: 92%; max-height: 100%; object-fit: contain;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      filter: drop-shadow(0 16px 20px rgba(0,0,0,0.16));
+    }
+    .stage-img-box img.switching { opacity: 0; transform: scale(0.95) translateX(14px); }
+    @keyframes floatCar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    .stage-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 4px 2px; }
+    .stage-car-name { font-weight: 800; font-size: 1.15rem; }
+    .stage-car-spec { font-size: 0.82rem; color: var(--muted); }
+    .stage-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .circle-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease;
+    }
+    .circle-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .stage-dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
+    .stage-dot {
+      width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.22);
+      border: none; cursor: pointer; transition: all 0.25s ease;
+    }
+    .stage-dot.active { width: 22px; background: var(--accent); }
+
+    /* Marquee */
+    .marquee-wrap {
+      border-top: 1px solid rgba(255,255,255,0.07); border-bottom: 1px solid rgba(255,255,255,0.07);
+      background: var(--bg-elev); padding: 14px 0; overflow: hidden;
+    }
+    .marquee-track { display: flex; gap: 38px; width: max-content; animation: marquee 28s linear infinite; }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.88rem; color: var(--muted); white-space: nowrap; }
+    .marquee-star { color: var(--accent); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    html[dir="rtl"] .marquee-track { animation-direction: reverse; }
+
+    /* Sections */
+    .section { padding: 72px 0; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
+    .eyebrow { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .sec-title { font-size: clamp(1.65rem, 3vw, 2.35rem); font-weight: 800; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 8px 15px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted); cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    /* Fleet Grid */
+    .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 22px; }
+    .car-card {
+      position: relative; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease; transform-style: preserve-3d;
+    }
+    .car-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(125deg, transparent 30%, rgba(255,255,255,0.08) 50%, transparent 70%);
+      transform: translateX(-120%); transition: transform 0.65s ease; z-index: 3;
+    }
+    .car-card:hover::before { transform: translateX(120%); }
+    .car-card:hover { border-color: var(--accent); box-shadow: 0 22px 45px -18px rgba(0,0,0,0.75), 0 0 28px -12px var(--glow); }
+    .car-card.hidden-card { display: none; }
+
+    .car-img-stage {
+      background: #FFFFFF; padding: 14px 12px 10px; position: relative;
+      height: 195px; display: flex; align-items: center; justify-content: center;
+    }
+    .car-img-stage img { max-width: 90%; max-height: 165px; object-fit: contain; transition: transform 0.35s ease; }
+    .car-card:hover .car-img-stage img { transform: scale(1.06); }
+
+    .car-badge-top {
+      position: absolute; top: 10px; left: 10px; background: #111318; color: var(--accent);
+      font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 7px;
+    }
+    .car-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .car-top-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .car-name { font-size: 1.12rem; font-weight: 800; }
+    .car-price-box { text-align: right; flex-shrink: 0; }
+    .car-price-num { font-size: 1.25rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .car-price-unit { font-size: 0.73rem; color: var(--muted); }
+    .car-specs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .spec-chip {
+      font-size: 0.75rem; font-weight: 600; color: var(--muted);
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 4px 9px; border-radius: 7px;
+    }
+    .car-footer { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .long-deal { font-size: 0.78rem; color: var(--accent); font-weight: 700; }
+
+    /* Stats */
+    .stats-band {
+      background: var(--bg-elev); border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08); padding: 42px 0;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 20px; text-align: center;
+    }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    /* Booking */
+    .booking-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: start; }
+    @media (min-width: 900px) { .booking-grid { grid-template-columns: 1.25fr 0.75fr; } }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 600px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .field input, .field select {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 11px; padding: 11px 13px; color: var(--ink); outline: none; transition: border-color 0.2s ease;
+    }
+    .field select option { background: #14161D; color: #FFFFFF; }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+
+    .summary-card { position: sticky; top: 92px; }
+    .summary-car {
+      display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.04);
+      border-radius: 14px; padding: 12px; margin-bottom: 18px;
+    }
+    .summary-car img { width: 96px; height: 60px; object-fit: contain; background: #FFFFFF; border-radius: 9px; padding: 4px; flex-shrink: 0; }
+    .summary-rows { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .sum-row { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); }
+    .sum-total {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; margin-top: 4px;
+      font-weight: 800; font-size: 1.25rem;
+    }
+    .sum-total span:last-child { color: var(--accent); font-size: 1.55rem; }
+
+    #wa-ready-box {
+      display: none; margin-top: 14px; padding: 12px; border-radius: 12px;
+      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35); font-size: 0.85rem;
+    }
+    #wa-ready-box.visible { display: block; }
+    #wa-ready-link { display: inline-block; margin-top: 6px; font-weight: 800; color: #4ADE80; text-decoration: underline; }
+
+    /* Conditions & FAQ */
+    .cond-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .cond-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px; }
+    .cond-icon {
+      width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.06);
+      color: var(--accent); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .cond-card h3 { font-size: 1rem; margin-bottom: 6px; }
+    .cond-card p { font-size: 0.86rem; color: var(--muted); }
+
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; overflow: hidden; }
+    .faq-q {
+      width: 100%; background: transparent; border: none; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      text-align: inherit; font-weight: 700; cursor: pointer;
+    }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.32s ease, padding 0.32s ease; padding: 0 20px; color: var(--muted); font-size: 0.9rem; }
+    .faq-item.open .faq-a { max-height: 180px; padding: 0 20px 18px; }
+    .faq-plus { transition: transform 0.25s ease; font-size: 1.2rem; color: var(--accent); }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+
+    /* Contact & Footer */
+    .contact-box {
+      background: linear-gradient(145deg, var(--bg-card), var(--bg-elev));
+      border: 1px solid var(--border); border-radius: 22px; padding: 28px;
+      display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center;
+    }
+    @media (min-width: 820px) { .contact-box { grid-template-columns: 1.2fr 0.8fr; } }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .site-footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 28px 0 38px; color: var(--muted); font-size: 0.84rem; }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+
+    .wa-fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 70; width: 56px; height: 56px; border-radius: 16px;
+      background: #22C55E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 14px 30px rgba(34, 197, 94, 0.38); transition: transform 0.22s ease;
+    }
+    .wa-fab:hover { transform: translateY(-4px) scale(1.04); }
+    html[dir="rtl"] .wa-fab { right: auto; left: 20px; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="#top" class="brand">
+        <svg viewBox="0 0 44 44" width="38" height="38" fill="none" aria-hidden="true">
+    <circle cx="22" cy="22" r="20" fill="#0B0C10" stroke="var(--accent)" stroke-width="2.2"/>
+    <circle cx="22" cy="22" r="16.5" stroke="var(--accent)" stroke-opacity="0.32" stroke-width="1"/>
+    <path d="M11 26.5C15 22 29 22 33 26.5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="22" y="21.5" text-anchor="middle" fill="var(--accent)" font-family="Syne,sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.4">ND</text>
+  </svg>
+        <div>
+          <span class="brand-title">NOVA DRIVE CARE</span>
+          <span class="brand-sub" data-i18n="city">Maroc · Économique & Luxe</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#fleet" data-i18n="navFleet">Flotte</a>
+        <a href="#booking" data-i18n="navBook">Réservation</a>
+        <a href="#conditions" data-i18n="navCond">Conditions</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <a href="#booking" class="btn btn-primary nav-cta" data-i18n="ctaBook">Réserver</a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#fleet" data-i18n="navFleet">Flotte</a>
+      <a href="#booking" data-i18n="navBook">Réservation</a>
+      <a href="#conditions" data-i18n="navCond">Conditions</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="city-tag">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span data-i18n="city">Maroc · Économique & Luxe</span>
+          </div>
+          <h1 class="hero-title" data-i18n="heroTitle">Vivez Votre Liberté · Économique & Luxe</h1>
+          <p class="hero-desc" data-i18n="heroSub">Des citadines économiques aux grands SUV comme le VW Touareg et Hyundai Tucson. Réservation rapide et flexible.</p>
+          <div class="hero-ctas">
+            <a href="#booking" class="btn btn-primary" data-i18n="heroCta1">Estimer & Réserver</a>
+            <a href="#fleet" class="btn btn-ghost" data-i18n="heroCta2">Découvrir la flotte</a>
+          </div>
+          <div class="hero-perks">
+            <div class="perk-item">
+              <span class="perk-val">24 / 7</span>
+              <span class="perk-lbl" data-i18n="perk1">Assistance & Accueil</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-val">0 DH</span>
+              <span class="perk-lbl" data-i18n="perk2">Frais cachés</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-val">∞ KM</span>
+              <span class="perk-lbl" data-i18n="perk3">Kilométrage illimité</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-wrap reveal">
+          <div class="stage-visual">
+            <div class="stage-topbar">
+              <span class="stage-badge" id="stage-badge">SUV Prestige</span>
+              <span class="stage-price" id="stage-price">1100 MAD / j</span>
+            </div>
+            <div class="stage-img-box">
+              <img id="stage-img" src="assets/vw_touareg.png" alt="Volkswagen Touareg R-Line" />
+            </div>
+          </div>
+          <div class="stage-footer">
+            <div>
+              <div class="stage-car-name" id="stage-name">Volkswagen Touareg R-Line</div>
+              <div class="stage-car-spec" id="stage-spec">Automatique 4Motion · Diesel V6 · 5 pl.</div>
+            </div>
+            <div class="stage-controls">
+              <button type="button" class="circle-btn" id="prev-stage" aria-label="Précédent">‹</button>
+              <button type="button" class="circle-btn" id="next-stage" aria-label="Suivant">›</button>
+              <button type="button" class="btn btn-primary" id="stage-pick" style="padding:8px 14px;font-size:0.82rem;" data-i18n="chooseBtn">Choisir</button>
+            </div>
+          </div>
+          <div class="stage-dots" id="stage-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <section class="section" id="fleet">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow" data-i18n="fleetEyebrow">Notre Parc Automobile</div>
+            <h2 class="sec-title" data-i18n="fleetTitle">Véhicules prêts au départ</h2>
+          </div>
+          <div class="filter-bar" id="filter-bar">
+            <button type="button" class="filter-btn active" data-cat="all" data-fr="Toute la flotte" data-en="All Fleet" data-ar="كل الأسطول">Toute la flotte</button><button type="button" class="filter-btn" data-cat="compact" data-fr="Citadines & Compactes" data-en="Compacts & City" data-ar="سيارات مدمجة">Citadines & Compactes</button><button type="button" class="filter-btn" data-cat="suv" data-fr="SUV & Crossover" data-en="SUV & 4x4" data-ar="دفع رباعي وSUV">SUV & Crossover</button><button type="button" class="filter-btn" data-cat="prestige" data-fr="Luxe & VIP" data-en="Luxury & VIP" data-ar="فخامة وVIP">Luxe & VIP</button>
+          </div>
+        </div>
+
+        <div class="fleet-grid" id="fleet-grid"></div>
+      </div>
+    </section>
+
+    <section class="stats-band">
+      <div class="container stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-num" data-count="6">0</div>
+          <div class="stat-lbl" data-i18n="stat1">Modèles vérifiés</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num" data-count="20">0</div>
+          <div class="stat-lbl" data-i18n="stat2">Minutes remise rapide</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num" data-count="24">0</div>
+          <div class="stat-lbl" data-i18n="stat3">Heures assistance / jour</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-num" data-count="100">0</div>
+          <div class="stat-lbl" data-i18n="stat4">% Assurance incluse</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow" data-i18n="bookEyebrow">Réservation Instantanée</div>
+            <h2 class="sec-title" data-i18n="bookTitle">Calculez votre tarif en direct</h2>
+          </div>
+        </div>
+
+        <div class="booking-grid">
+          <form class="panel reveal" id="booking-form">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="sel-car" data-i18n="lblCar">Véhicule souhaité</label>
+                <select id="sel-car"></select>
+              </div>
+              <div class="field">
+                <label for="sel-pickup" data-i18n="lblPickup">Lieu de prise en charge</label>
+                <select id="sel-pickup"></select>
+              </div>
+              <div class="field">
+                <label for="sel-return" data-i18n="lblReturn">Lieu de retour</label>
+                <select id="sel-return"></select>
+              </div>
+              <div class="field">
+                <label for="date-start" data-i18n="lblStart">Date de départ</label>
+                <input type="date" id="date-start" required />
+              </div>
+              <div class="field">
+                <label for="date-end" data-i18n="lblEnd">Date de retour</label>
+                <input type="date" id="date-end" required />
+              </div>
+              <div class="field">
+                <label for="cust-name" data-i18n="lblName">Nom complet</label>
+                <input type="text" id="cust-name" placeholder="Ex: Yassine Bennani" />
+              </div>
+              <div class="field">
+                <label for="cust-phone" data-i18n="lblPhone">Téléphone / WhatsApp</label>
+                <input type="tel" id="cust-phone" placeholder="+212 6..." />
+              </div>
+            </div>
+          </form>
+
+          <aside class="panel summary-card reveal">
+            <div class="summary-car">
+              <img id="sum-img" src="assets/vw_touareg.png" alt="" />
+              <div>
+                <div style="font-weight:800;" id="sum-name">Volkswagen Touareg R-Line</div>
+                <div style="font-size:0.8rem;color:var(--muted);" id="sum-rate">1100 MAD / j</div>
+              </div>
+            </div>
+
+            <div class="summary-rows">
+              <div class="sum-row"><span data-i18n="sumDays">Durée</span><strong id="sum-days">4 jours</strong></div>
+              <div class="sum-row"><span data-i18n="sumDaily">Tarif appliqué</span><strong id="sum-applied">1100 MAD / j</strong></div>
+              <div class="sum-row"><span data-i18n="sumPickup">Livraison</span><strong id="sum-loc">Incluse</strong></div>
+              <div class="sum-total"><span data-i18n="sumTotal">Total estimé</span><span id="sum-total">4400 MAD</span></div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="btn-whatsapp" style="width:100%;" data-i18n="waBtn">
+              Confirmer via WhatsApp
+            </button>
+
+            <div id="wa-ready-box">
+              <div data-i18n="waReadyText">Message prêt ! Cliquez ci-dessous pour ouvrir WhatsApp :</div>
+              <a id="wa-ready-link" href="#" target="_blank" rel="noopener noreferrer">Ouvrir la discussion WhatsApp →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="conditions" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow" data-i18n="condEyebrow">Transparence & Confiance</div>
+            <h2 class="sec-title" data-i18n="condTitle">Conditions & Questions fréquentes</h2>
+          </div>
+        </div>
+
+        <div class="cond-grid">
+          <div class="cond-card reveal">
+            <div class="cond-icon">🪪</div>
+            <h3 data-i18n="c1Title">Permis & Passeport / CIN</h3>
+            <p data-i18n="c1Desc">Permis de conduire valide (+2 ans recommandé) et pièce d’identité nationale ou passeport.</p>
+          </div>
+          <div class="cond-card reveal">
+            <div class="cond-icon">🛡️</div>
+            <h3 data-i18n="c2Title">Assurance Tous Risques</h3>
+            <p data-i18n="c2Desc">Tous nos véhicules sont assurés et contrôlés avant chaque remise des clés.</p>
+          </div>
+          <div class="cond-card reveal">
+            <div class="cond-icon">✈️</div>
+            <h3 data-i18n="c3Title">Livraison Rapide</h3>
+            <p data-i18n="c3Desc">Accueil ponctuel dès votre arrivée au terminal ou à votre adresse en ville.</p>
+          </div>
+          <div class="cond-card reveal">
+            <div class="cond-icon">💳</div>
+            <h3 data-i18n="c4Title">Paiement Flexible</h3>
+            <p data-i18n="c4Desc">Règlement à la livraison en espèces ou par carte / virement selon le véhicule.</p>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" style="padding-top:10px;">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div>
+            <div class="eyebrow">NOVA DRIVE CARE · @nova_drive_care</div>
+            <h2 class="sec-title" data-i18n="contactTitle">Besoin d’un véhicule maintenant ?</h2>
+            <p style="color:var(--muted);margin-top:8px;" data-i18n="contactDesc">Notre équipe répond immédiatement sur WhatsApp pour confirmer la disponibilité et organiser la livraison.</p>
+            <div class="contact-actions">
+              <a href="https://wa.me/212661475468" target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp · +212 661-475468</a>
+              <a href="https://wa.me/212663553425" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Ligne 2 · +212 663-553425</a>
+              
+              <a href="https://www.instagram.com/nova_drive_care/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Instagram @nova_drive_care ↗</a>
+            </div>
+          </div>
+          <div class="panel" style="background:rgba(255,255,255,0.03);">
+            <div style="font-weight:800;color:var(--accent);margin-bottom:6px;" data-i18n="agencyZone">Zone de couverture</div>
+            <div style="font-size:1.05rem;font-weight:700;margin-bottom:8px;" data-i18n="city">Maroc · Économique & Luxe</div>
+            <p style="font-size:0.86rem;color:var(--muted);" data-i18n="hoursText">Service 7j/7 · Réservation instantanée par téléphone ou WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand">
+        <svg viewBox="0 0 44 44" width="38" height="38" fill="none" aria-hidden="true">
+    <circle cx="22" cy="22" r="20" fill="#0B0C10" stroke="var(--accent)" stroke-width="2.2"/>
+    <circle cx="22" cy="22" r="16.5" stroke="var(--accent)" stroke-opacity="0.32" stroke-width="1"/>
+    <path d="M11 26.5C15 22 29 22 33 26.5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="22" y="21.5" text-anchor="middle" fill="var(--accent)" font-family="Syne,sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.4">ND</text>
+  </svg>
+        <span>© <span id="yr"></span> NOVA DRIVE CARE — <span data-i18n="city">Maroc · Économique & Luxe</span></span>
+      </div>
+      <div>
+        <a href="https://www.instagram.com/nova_drive_care/" target="_blank" rel="noopener noreferrer">@nova_drive_care</a>
+        
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/212661475468" target="_blank" rel="noopener noreferrer" class="wa-fab" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.15 4.2 4.3-1.12A10 10 0 1 0 12 2zm5.5 14.1c-.23.65-1.34 1.24-1.85 1.31-.49.07-1.11.1-1.79-.12-.41-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.33.02.52-.1.19-.15.3-.3.47-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.16.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.69-.16 1.34z"/></svg>
+  </a>
+
+  <script>
+    // =========================================================
+    // CONFIGURATION AGENCE — Modifiez facilement ci-dessous :
+    // // verified from @nova_drive_care bio & summer flyer
+    // // confirm real prices (Clio 5 / Tucson / Touareg / Megane / Stepway / Logan confirmed on @nova_drive_care)
+    // =========================================================
+    const C = {
+  "name": "NOVA DRIVE CARE",
+  "slug": "nova-drive-care",
+  "wa": "212661475468",
+  "waDisplay": "+212 661-475468",
+  "wa2": "212663553425",
+  "wa2Display": "+212 663-553425",
+  "igUrl": "https://www.instagram.com/nova_drive_care/",
+  "igHandle": "@nova_drive_care",
+  "mapsUrl": "",
+  "locations": {
+    "fr": [
+      "Agence NOVA DRIVE CARE",
+      "Aéroport International (Livraison)",
+      "Gare Principale / Centre-ville",
+      "Livraison à domicile / Hôtel"
+    ],
+    "en": [
+      "NOVA DRIVE CARE Office",
+      "International Airport (Delivery)",
+      "Main Station / Downtown",
+      "Home / Hotel Delivery"
+    ],
+    "ar": [
+      "وكالة NOVA DRIVE CARE",
+      "المطار الدولي (توصيل)",
+      "محطة القطار / وسط المدينة",
+      "توصيل للمنزل / الفندق"
+    ]
+  },
+  "fleet": [
+    {
+      "id": "vw-touareg",
+      "name": "Volkswagen Touareg R-Line",
+      "cat": "prestige",
+      "price": 1100,
+      "price10": 980,
+      "img": "assets/vw_touareg.png",
+      "transFr": "Automatique 4Motion",
+      "transEn": "4Motion Automatic",
+      "transAr": "أوتوماتيك دفع رباعي",
+      "fuelFr": "Diesel V6",
+      "fuelEn": "Diesel V6",
+      "fuelAr": "ديزل V6",
+      "seats": 5,
+      "badge": "SUV Prestige"
+    },
+    {
+      "id": "hyundai-tucson",
+      "name": "Hyundai Tucson",
+      "cat": "suv",
+      "price": 480,
+      "price10": 430,
+      "img": "assets/hyundai_tucson.png",
+      "transFr": "Automatique",
+      "transEn": "Automatic",
+      "transAr": "أوتوماتيك",
+      "fuelFr": "Diesel",
+      "fuelEn": "Diesel",
+      "fuelAr": "ديزل",
+      "seats": 5,
+      "badge": "Best-Seller"
+    },
+    {
+      "id": "renault-megane",
+      "name": "Renault Mégane",
+      "cat": "compact",
+      "price": 320,
+      "price10": 290,
+      "img": "assets/renault_megane.png",
+      "transFr": "Automatique / Man.",
+      "transEn": "Automatic / Man.",
+      "transAr": "أوتوماتيك / يدوي",
+      "fuelFr": "Diesel",
+      "fuelEn": "Diesel",
+      "fuelAr": "ديزل",
+      "seats": 5,
+      "badge": "Berline Confort"
+    },
+    {
+      "id": "renault-clio5",
+      "name": "Renault Clio 5",
+      "cat": "compact",
+      "price": 220,
+      "price10": 195,
+      "img": "assets/renault_clio5.png",
+      "transFr": "Manuelle / Auto",
+      "transEn": "Manual / Auto",
+      "transAr": "يدوي / أوتوماتيك",
+      "fuelFr": "Diesel / Essence",
+      "fuelEn": "Diesel / Petrol",
+      "fuelAr": "ديزل / بنزين",
+      "seats": 5,
+      "badge": "Promo Été / Longue Durée"
+    },
+    {
+      "id": "dacia-sandero",
+      "name": "Dacia Sandero Stepway",
+      "cat": "compact",
+      "price": 240,
+      "price10": 210,
+      "img": "assets/dacia_sandero_stepway.png",
+      "transFr": "Manuelle / Auto",
+      "transEn": "Manual / Auto",
+      "transAr": "يدوي / أوتوماتيك",
+      "fuelFr": "Diesel",
+      "fuelEn": "Diesel",
+      "fuelAr": "ديزل",
+      "seats": 5,
+      "badge": "Populaire"
+    },
+    {
+      "id": "dacia-logan",
+      "name": "Dacia Logan",
+      "cat": "compact",
+      "price": 220,
+      "price10": 195,
+      "img": "assets/dacia_logan.png",
+      "transFr": "Manuelle",
+      "transEn": "Manual",
+      "transAr": "يدوي",
+      "fuelFr": "Diesel",
+      "fuelEn": "Diesel",
+      "fuelAr": "ديزل",
+      "seats": 5,
+      "badge": "Économique"
+    }
+  ]
+};
+
+    const I18N = {
+      fr: {
+        city: "Maroc · Économique & Luxe",
+        navFleet: 'Flotte', navBook: 'Réservation', navCond: 'Conditions', navContact: 'Contact',
+        ctaBook: 'Réserver',
+        heroTitle: "Vivez Votre Liberté · Économique & Luxe",
+        heroSub: "Des citadines économiques aux grands SUV comme le VW Touareg et Hyundai Tucson. Réservation rapide et flexible.",
+        heroCta1: 'Estimer & Réserver', heroCta2: 'Découvrir la flotte',
+        perk1: 'Assistance & Accueil', perk2: 'Frais cachés', perk3: 'Kilométrage illimité',
+        chooseBtn: 'Choisir',
+        fleetEyebrow: 'Notre Parc Automobile', fleetTitle: 'Véhicules prêts au départ',
+        stat1: 'Modèles vérifiés', stat2: 'Minutes remise rapide', stat3: 'Heures assistance / jour', stat4: '% Assurance incluse',
+        bookEyebrow: 'Réservation Instantanée', bookTitle: 'Calculez votre tarif en direct',
+        lblCar: 'Véhicule souhaité', lblPickup: 'Lieu de prise en charge', lblReturn: 'Lieu de retour',
+        lblStart: 'Date de départ', lblEnd: 'Date de retour', lblName: 'Nom complet', lblPhone: 'Téléphone / WhatsApp',
+        sumDays: 'Durée', sumDaily: 'Tarif appliqué', sumPickup: 'Livraison', sumTotal: 'Total estimé',
+        waBtn: 'Confirmer via WhatsApp', waReadyText: 'Message prêt ! Cliquez ci-dessous pour ouvrir WhatsApp :',
+        condEyebrow: 'Transparence & Confiance', condTitle: 'Conditions & Questions fréquentes',
+        c1Title: 'Permis & Passeport / CIN', c1Desc: 'Permis de conduire valide (+2 ans recommandé) et pièce d’identité nationale ou passeport.',
+        c2Title: 'Assurance Tous Risques', c2Desc: 'Tous nos véhicules sont assurés et contrôlés avant chaque remise des clés.',
+        c3Title: 'Livraison Rapide', c3Desc: 'Accueil ponctuel dès votre arrivée au terminal ou à votre adresse en ville.',
+        c4Title: 'Paiement Flexible', c4Desc: 'Règlement à la livraison en espèces ou par carte / virement selon le véhicule.',
+        contactTitle: 'Besoin d’un véhicule maintenant ?', contactDesc: 'Notre équipe répond immédiatement sur WhatsApp pour confirmer la disponibilité et organiser la livraison.',
+        mapsBtn: 'Localisation Google Maps ↗', agencyZone: 'Zone de couverture',
+        hoursText: "Service 7j/7 · Réservation instantanée par téléphone ou WhatsApp.",
+        dayWord: 'jours', oneDay: 'jour', perDay: 'MAD / j', tenPlus: '10+ j :', bookCard: 'Réserver →',
+        faqs: [
+          ['Quels documents sont nécessaires pour louer ?', 'Une copie de votre permis de conduire valide et votre CIN ou passeport suffisent pour établir le contrat sur place ou à la livraison.'],
+          ['La livraison à domicile ou à l’aéroport est-elle possible ?', 'Oui, nos agents assurent la remise et la reprise des véhicules sur rendez-vous à votre adresse ou au terminal.'],
+          ['Y a-t-il des tarifs dégressifs pour longue durée ?', 'Oui ! Dès 10 jours de location, nos tarifs bénéficient automatiquement d’une remise spéciale visible sur chaque fiche.'],
+          ['Comment se fait la confirmation finale ?', 'En validant le calculateur, votre demande pré-remplie s’ouvre sur WhatsApp pour blocage immédiat du véhicule.']
+        ]
+      },
+      en: {
+        city: "Morocco · Economy & Luxury Fleet",
+        navFleet: 'Fleet', navBook: 'Booking', navCond: 'Terms', navContact: 'Contact',
+        ctaBook: 'Book Now',
+        heroTitle: "Drive Your Freedom · Economy & Luxury",
+        heroSub: "From smart economy compacts to flagship SUVs including VW Touareg & Hyundai Tucson. Fast, flexible booking.",
+        heroCta1: 'Estimate & Book', heroCta2: 'Explore Fleet',
+        perk1: 'Roadside Support', perk2: 'Hidden Fees', perk3: 'Unlimited Mileage',
+        chooseBtn: 'Select',
+        fleetEyebrow: 'Our Fleet', fleetTitle: 'Cars Ready to Drive',
+        stat1: 'Verified models', stat2: 'Minutes fast handoff', stat3: 'Hours daily support', stat4: '% Insured vehicles',
+        bookEyebrow: 'Instant Booking', bookTitle: 'Live Rate Calculator',
+        lblCar: 'Selected Vehicle', lblPickup: 'Pickup Location', lblReturn: 'Return Location',
+        lblStart: 'Pickup Date', lblEnd: 'Return Date', lblName: 'Full Name', lblPhone: 'Phone / WhatsApp',
+        sumDays: 'Duration', sumDaily: 'Applied Rate', sumPickup: 'Delivery', sumTotal: 'Estimated Total',
+        waBtn: 'Confirm on WhatsApp', waReadyText: 'Message ready! Click below to open WhatsApp:',
+        condEyebrow: 'Clarity & Trust', condTitle: 'Rental Terms & FAQ',
+        c1Title: 'Driver License & ID', c1Desc: 'Valid driver license (2+ years recommended) plus National ID or Passport.',
+        c2Title: 'Full Coverage Insurance', c2Desc: 'Every car is insured and safety-inspected before each handoff.',
+        c3Title: 'Fast Delivery', c3Desc: 'Meet & greet right outside the terminal or at your address in town.',
+        c4Title: 'Flexible Payment', c4Desc: 'Pay on vehicle delivery in cash or bank card/transfer depending on the model.',
+        contactTitle: 'Need a car right now?', contactDesc: 'Our team replies immediately on WhatsApp to confirm availability and arrange fast handoff.',
+        mapsBtn: 'Google Maps Location ↗', agencyZone: 'Service Area',
+        hoursText: "Open 7 days a week · Instant phone & WhatsApp reservations.",
+        dayWord: 'days', oneDay: 'day', perDay: 'MAD / day', tenPlus: '10+ days:', bookCard: 'Book →',
+        faqs: [
+          ['What documents are required?', 'Just your valid driving license and national ID card or passport to complete the rental contract.'],
+          ['Do you offer airport or doorstep delivery?', 'Yes, our agents handle airport and city-wide deliveries by appointment.'],
+          ['Are long-term discounts available?', 'Yes! Rentals of 10 days or longer automatically trigger our discounted daily rate.'],
+          ['How is my booking confirmed?', 'Clicking Confirm opens a pre-filled WhatsApp message so our team locks in your vehicle right away.']
+        ]
+      },
+      ar: {
+        city: "المغرب · سيارات اقتصادية وفاخرة",
+        navFleet: 'الأسطول', navBook: 'الحجز', navCond: 'الشروط', navContact: 'اتصل بنا',
+        ctaBook: 'احجز الآن',
+        heroTitle: "عش حريتك في تنقلاتك · سيارات اقتصادية وفاخرة",
+        heroSub: "من السيارات الاقتصادية إلى الدفع الرباعي الفاخر مثل VW Touareg وهيونداي توكسون. حجز سريع ومرن.",
+        heroCta1: 'احسب واحجز', heroCta2: 'اكتشف الأسطول',
+        perk1: 'دعم واستقبال', perk2: 'رسوم خفية', perk3: 'كيلومتراج مفتوح',
+        chooseBtn: 'اختر',
+        fleetEyebrow: 'أسطول السيارات', fleetTitle: 'سيارات جاهزة للانطلاق',
+        stat1: 'موديلات متنوعة', stat2: 'دقيقة للتسليم السريع', stat3: 'ساعة خدمة يومية', stat4: '% تأمين شامل',
+        bookEyebrow: 'حجز فوري', bookTitle: 'احسب تكلفة رحلتك مباشرة',
+        lblCar: 'السيارة المختارة', lblPickup: 'مكان الاستلام', lblReturn: 'مكان الإرجاع',
+        lblStart: 'تاريخ الاستلام', lblEnd: 'تاريخ الإرجاع', lblName: 'الاسم الكامل', lblPhone: 'الهاتف / واتساب',
+        sumDays: 'المدة', sumDaily: 'السعر اليومي', sumPickup: 'التوصيل', sumTotal: 'المجموع التقديري',
+        waBtn: 'تأكيد عبر واتساب', waReadyText: 'الرسالة جاهزة! اضغط أدناه لفتح واتساب:',
+        condEyebrow: 'الشفافية والثقة', condTitle: 'شروط الكراء والأسئلة الشائعة',
+        c1Title: 'رخصة السياقة والهوية', c1Desc: 'رخصة سياقة سارية المفعول بالإضافة إلى البطاقة الوطنية أو جواز السفر.',
+        c2Title: 'تأمين شامل', c2Desc: 'جميع السيارات مؤمنة ومفحوصة تقنياً قبل كل عملية تسليم.',
+        c3Title: 'توصيل سريع', c3Desc: 'استقبال مباشر عند خروجك من المطار أو أمام مقر إقامتك.',
+        c4Title: 'أداء مرن', c4Desc: 'الأداء عند الاستلام نقداً أو بالبطاقة / التحويل حسب السيارة.',
+        contactTitle: 'هل تحتاج سيارة الآن؟', contactDesc: 'فريقنا يجيب فوراً على واتساب لتأكيد التوفر وتنظيم التسليم بسرعة.',
+        mapsBtn: 'الموقع على خرائط جوجل ↗', agencyZone: 'منطقة الخدمة',
+        hoursText: "خدمة 7/7 · حجز فوري عبر الهاتف أو واتساب.",
+        dayWord: 'أيام', oneDay: 'يوم', perDay: 'درهم / يوم', tenPlus: '10+ أيام:', bookCard: 'احجز ←',
+        faqs: [
+          ['ما هي الوثائق المطلوبة للكراء؟', 'تحتاج فقط إلى رخصة سياقة سارية المفعول والبطاقة الوطنية أو جواز السفر لإبرام العقد.'],
+          ['هل خدمة التوصيل للمنزل أو المطار متوفرة؟', 'نعم، نوفر خدمة التسليم والاستلام حسب موعدك في المطار أو داخل المدينة.'],
+          ['هل توجد تخفيضات للمدة الطويلة؟', 'نعم، ابتداءً من 10 أيام كراء يتم احتساب تعريفة مخفضة تلقائياً في الحاسبة.'],
+          ['كيف يتم تأكيد الحجز النهائي؟', 'عند الضغط على تأكيد عبر واتساب، تفتح رسالة جاهزة بكل تفاصيل رحلتك لتأكيد السيارة فوراً.']
+        ]
+      }
+    };
+
+    let lang = 'fr';
+    let activeCat = 'all';
+    let stageIdx = 0;
+
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+
+    function setStage(idx) {
+      stageIdx = (idx + C.fleet.length) % C.fleet.length;
+      const car = C.fleet[stageIdx];
+      const img = $('#stage-img');
+      img.classList.add('switching');
+      setTimeout(() => {
+        img.src = car.img;
+        img.alt = car.name;
+        img.classList.remove('switching');
+      }, 170);
+      $('#stage-badge').textContent = car.badge;
+      $('#stage-price').textContent = car.price + ' ' + I18N[lang].perDay;
+      $('#stage-name').textContent = car.name;
+      const tr = lang === 'ar' ? car.transAr : lang === 'en' ? car.transEn : car.transFr;
+      const fl = lang === 'ar' ? car.fuelAr : lang === 'en' ? car.fuelEn : car.fuelFr;
+      $('#stage-spec').textContent = tr + ' · ' + fl + ' · ' + car.seats + ' pl.';
+      $$('.stage-dot').forEach((d, i) => d.classList.toggle('active', i === stageIdx));
+    }
+
+    function renderDots() {
+      $('#stage-dots').innerHTML = C.fleet.map((_, i) =>
+        '<button type="button" class="stage-dot' + (i === stageIdx ? ' active' : '') + '" data-idx="' + i + '" aria-label="Slide ' + (i+1) + '"></button>'
+      ).join('');
+      $$('.stage-dot').forEach(btn => btn.addEventListener('click', () => setStage(Number(btn.dataset.idx))));
+    }
+
+    function renderMarquee() {
+      const items = C.fleet.map(c => '<span class="marquee-item"><span class="marquee-star">✦</span> ' + c.name + ' · ' + c.price + ' MAD/j</span>').join('');
+      $('#marquee-track').innerHTML = items + items + items;
+    }
+
+    function renderFleet() {
+      const t = I18N[lang];
+      $('#fleet-grid').innerHTML = C.fleet.map(c => {
+        const tr = lang === 'ar' ? c.transAr : lang === 'en' ? c.transEn : c.transFr;
+        const fl = lang === 'ar' ? c.fuelAr : lang === 'en' ? c.fuelEn : c.fuelFr;
+        const hidden = (activeCat !== 'all' && c.cat !== activeCat) ? ' hidden-card' : '';
+        return '<article class="car-card reveal in' + hidden + '" data-cat="' + c.cat + '">' +
+          '<div class="car-img-stage">' +
+            '<span class="car-badge-top">' + c.badge + '</span>' +
+            '<img src="' + c.img + '" alt="' + c.name + '" loading="lazy" />' +
+          '</div>' +
+          '<div class="car-body">' +
+            '<div class="car-top-line">' +
+              '<h3 class="car-name">' + c.name + '</h3>' +
+              '<div class="car-price-box"><div class="car-price-num">' + c.price + ' MAD</div><div class="car-price-unit">' + t.perDay + '</div></div>' +
+            '</div>' +
+            '<div class="car-specs">' +
+              '<span class="spec-chip">' + tr + '</span>' +
+              '<span class="spec-chip">' + fl + '</span>' +
+              '<span class="spec-chip">' + c.seats + ' pl.</span>' +
+            '</div>' +
+            '<div class="car-footer">' +
+              '<span class="long-deal">' + t.tenPlus + ' ' + c.price10 + ' MAD/j</span>' +
+              '<button type="button" class="btn btn-primary pick-car" data-id="' + c.id + '" style="padding:8px 14px;font-size:0.82rem;">' + t.bookCard + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      $$('.pick-car').forEach(btn => btn.addEventListener('click', () => {
+        $('#sel-car').value = btn.dataset.id;
+        updateCalc();
+        $('#booking').scrollIntoView({ behavior: 'smooth' });
+      }));
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(pointer: fine)').matches) {
+        $$('.car-card').forEach(card => {
+          card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width - 0.5) * 7;
+            const y = ((e.clientY - r.top) / r.height - 0.5) * -7;
+            card.style.transform = 'perspective(900px) rotateX(' + y.toFixed(2) + 'deg) rotateY(' + x.toFixed(2) + 'deg) translateY(-4px)';
+          });
+          card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+      }
+    }
+
+    function populateSelects() {
+      const prevCar = $('#sel-car').value || C.fleet[0].id;
+      $('#sel-car').innerHTML = C.fleet.map(c => '<option value="' + c.id + '">' + c.name + ' (' + c.price + ' MAD/j)</option>').join('');
+      $('#sel-car').value = prevCar;
+
+      const locs = C.locations[lang];
+      const opts = locs.map(l => '<option value="' + l + '">' + l + '</option>').join('');
+      $('#sel-pickup').innerHTML = opts;
+      $('#sel-return').innerHTML = opts;
+    }
+
+    function updateCalc() {
+      const car = C.fleet.find(c => c.id === $('#sel-car').value) || C.fleet[0];
+      const sDate = new Date($('#date-start').value);
+      const eDate = new Date($('#date-end').value);
+      let days = 4;
+      if (!isNaN(sDate) && !isNaN(eDate)) days = Math.max(1, Math.round((eDate - sDate) / 86400000));
+      const rate = days >= 10 ? car.price10 : car.price;
+      const total = rate * days;
+      const t = I18N[lang];
+
+      $('#sum-img').src = car.img;
+      $('#sum-name').textContent = car.name;
+      $('#sum-rate').textContent = car.price + ' ' + t.perDay;
+      $('#sum-days').textContent = days + ' ' + (days === 1 ? t.oneDay : t.dayWord);
+      $('#sum-applied').textContent = rate + ' ' + t.perDay;
+      $('#sum-loc').textContent = $('#sel-pickup').value;
+      $('#sum-total').textContent = total + ' MAD';
+    }
+
+    function renderFaq() {
+      $('#faq-list').innerHTML = I18N[lang].faqs.map((item, i) =>
+        '<div class="faq-item' + (i === 0 ? ' open' : '') + '">' +
+          '<button type="button" class="faq-q"><span>' + item[0] + '</span><span class="faq-plus">+</span></button>' +
+          '<div class="faq-a"><p>' + item[1] + '</p></div>' +
+        '</div>'
+      ).join('');
+      $$('.faq-q').forEach(btn => btn.addEventListener('click', () => btn.parentElement.classList.toggle('open')));
+    }
+
+    function applyLang(nextLang) {
+      lang = nextLang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      $$('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      const dict = I18N[lang];
+      $$('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (dict[k]) el.textContent = dict[k];
+      });
+      $$('.filter-btn').forEach(b => { if (b.dataset[lang]) b.textContent = b.dataset[lang]; });
+      populateSelects();
+      renderFleet();
+      setStage(stageIdx);
+      updateCalc();
+      renderFaq();
+    }
+
+    function initDates() {
+      const d1 = new Date(Date.now() + 86400000);
+      const d2 = new Date(Date.now() + 5 * 86400000);
+      $('#date-start').value = d1.toISOString().slice(0, 10);
+      $('#date-end').value = d2.toISOString().slice(0, 10);
+    }
+
+    function sendWhatsApp() {
+      const car = C.fleet.find(c => c.id === $('#sel-car').value) || C.fleet[0];
+      const s = $('#date-start').value;
+      const e = $('#date-end').value;
+      const days = Math.max(1, Math.round((new Date(e) - new Date(s)) / 86400000) || 4);
+      const rate = days >= 10 ? car.price10 : car.price;
+      const total = rate * days;
+      const name = $('#cust-name').value.trim() || '-';
+      const phone = $('#cust-phone').value.trim() || '-';
+      const pickup = $('#sel-pickup').value;
+      const ret = $('#sel-return').value;
+
+      const msg = [
+        'Bonjour ' + C.name + ' ! Nouvelle demande de réservation :',
+        '• Véhicule : ' + car.name,
+        '• Dates : ' + s + ' -> ' + e + ' (' + days + ' j)',
+        '• Prise en charge : ' + pickup,
+        '• Retour : ' + ret,
+        '• Tarif estimé : ' + total + ' MAD (' + rate + ' MAD/j)',
+        '• Client : ' + name + ' | Tél : ' + phone
+      ].join('\n');
+
+      const url = 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent(msg);
+      $('#wa-ready-link').href = url;
+      $('#wa-ready-box').classList.add('visible');
+      const win = window.open(url, '_blank', 'noopener');
+      if (!win) $('#wa-ready-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    $('#yr').textContent = new Date().getFullYear();
+    initDates();
+    renderDots();
+    renderMarquee();
+    applyLang('fr');
+
+    let autoTimer = setInterval(() => setStage(stageIdx + 1), 5000);
+    $('#prev-stage').addEventListener('click', () => { clearInterval(autoTimer); setStage(stageIdx - 1); });
+    $('#next-stage').addEventListener('click', () => { clearInterval(autoTimer); setStage(stageIdx + 1); });
+    $('#stage-pick').addEventListener('click', () => {
+      $('#sel-car').value = C.fleet[stageIdx].id;
+      updateCalc();
+      $('#booking').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    $$('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      activeCat = btn.dataset.cat;
+      $$('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderFleet();
+    }));
+
+    $$('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
+    $('#mobile-toggle').addEventListener('click', () => $('#mobile-drawer').classList.toggle('open'));
+    $$('#mobile-drawer a').forEach(a => a.addEventListener('click', () => $('#mobile-drawer').classList.remove('open')));
+
+    ['sel-car', 'sel-pickup', 'sel-return', 'date-start', 'date-end'].forEach(id => {
+      $('#' + id).addEventListener('change', updateCalc);
+    });
+    $('#btn-whatsapp').addEventListener('click', sendWhatsApp);
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        const counter = entry.target.querySelector('[data-count]');
+        if (counter && !counter.dataset.done) {
+          counter.dataset.done = '1';
+          const target = Number(counter.dataset.count);
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(target / 24));
+          const tick = () => {
+            cur = Math.min(target, cur + step);
+            counter.textContent = cur;
+            if (cur < target) requestAnimationFrame(tick);
+          };
+          tick();
+        }
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    $$('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
